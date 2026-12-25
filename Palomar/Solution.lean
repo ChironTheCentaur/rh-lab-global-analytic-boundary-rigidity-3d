@@ -253,14 +253,22 @@ theorem global_analytic_boundary_rigidity_cube_3d
     obtain ⟨κ, hκ, hcb⟩ := hconvb
     refine ⟨κ, hκ, fun a ha w hw => ?_⟩
     have h1 := hcb a ha w hw
-    rwa [chartTanEps_eq hGsh hRb (shiftM g L)] at h1
+    have hct : chartTanEps (shiftM G L) hRb (shiftM g L) =
+        MathlibExt.Analysis.Scattering.BncChartMetric3D.chartTan hGsh hRb
+          (MathlibExt.Analysis.Scattering.BoundaryRigidityGlobal3D.shiftM g L) :=
+      chartTanEps_eq hGsh hRb (MathlibExt.Analysis.Scattering.BoundaryRigidityGlobal3D.shiftM g L)
+    rwa [hct] at h1
   have hconvbh' : ∀ w : V2, w ≠ 0 →
       ⟪MathlibExt.Analysis.ODE.BncGeodesicField.dNor
         (MathlibExt.Analysis.Scattering.BncChartMetric3D.chartTan hGhsh hRb
           (MathlibExt.Analysis.Scattering.BoundaryRigidityGlobal3D.shiftM gh L))
         (tanPart (y + shiftC L)) 0 w, w⟫ < 0 := fun w hw => by
     have h1 := hconvbh w hw
-    rwa [chartTanEps_eq hGhsh hRb (shiftM gh L)] at h1
+    have hct : chartTanEps (shiftM Gh L) hRb (shiftM gh L) =
+        MathlibExt.Analysis.Scattering.BncChartMetric3D.chartTan hGhsh hRb
+          (MathlibExt.Analysis.Scattering.BoundaryRigidityGlobal3D.shiftM gh L) :=
+      chartTanEps_eq hGhsh hRb (MathlibExt.Analysis.Scattering.BoundaryRigidityGlobal3D.shiftM gh L)
+    rwa [hct] at h1
   exact MathlibExt.Analysis.Scattering.BoundaryRigidityGlobal3D.exists_isometry_of_riemDist_eq
     hG' hGh' hR (toExtCometric hg) (toExtCometric hgh) hgG hGg hghGh hGhgh hL hLL hRL
     hUo hUb hUs (toExtNoConj hG' hR hconj) (toExtPolarConvex hG' hR hconv) (toExtNonTrapping hG' hR hNT) hga
