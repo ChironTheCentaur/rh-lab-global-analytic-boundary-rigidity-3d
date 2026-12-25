@@ -1,0 +1,72 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: Global Boundary Rigidity of Real-Analytic Simple Metrics on the 3D Cube (Lassas-Sharafutdinov-Uhlmann 2003)
+  description: 'Standalone Lean 4 (v4.36.0) + Mathlib formalization of GLOBAL boundary rigidity for real-analytic simple cube-convex Riemannian metrics on the 3D cube Q_L (Lassas-Sharafutdinov-Uhlmann 2003): given two real-analytic simple cube-convex metrics g, gh on simply connected neighborhoods U, Uh containing Q_bar_(L'') (L < L'') with equal Riemannian boundary distances on dQ_L x dQ_L and strict convexity at one bottom-face point y, constructs a global boundary-fixing bijection Phi : Q_bar_L -> Q_bar_L (Phi|_(dQ_L) = id) that is an isometry gh = Phi^* g on an open neighborhood O containing Q_bar_L. Accompanied by a zero-hypothesis non-trivial instance (gh != g) constructed from a curved warped metric and an analytic boundary-fixing cosine shear.'
+  authors:
+  - Skyler Niedzielski
+  license: Apache-2.0
+  responsible_maintainers:
+  - Skyler Niedzielski
+classification:
+  arxiv:
+  - math.DG
+  - math.AP
+  msc2020:
+  - 53C24
+  - 53C22
+  - 32C05
+sources:
+- title: Semiglobal boundary rigidity for Riemannian metrics
+  authors:
+  - Matti Lassas
+  - Vladimir Sharafutdinov
+  - Gunther Uhlmann
+  type: paper
+  location: Mathematische Annalen 325 (2003), no. 4, 767-793; doi:10.1007/s00208-002-0407-4
+  relationship: adapts
+  author_endorsement: n/a
+  note: Adapts the real-analytic boundary rigidity and global analytic continuation of local isometries to simple cube-convex real-analytic metrics on the 3D cube Q_L, producing a global boundary-fixing isometry on Q_bar_L, together with a zero-hypothesis non-trivial warped-metric and analytic shear instance (gh != g).
+completeness:
+  scope: complete
+  note: Both comparator theorems in Palomar/Solution.lean compile with zero sorry, zero native_decide, and strictly standard Lean axioms (propext, Classical.choice, Quot.sound).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+  - method: agent
+    models:
+    - Claude Opus
+    - Gemini
+    framework: Antigravity agentic Lean 4 workflow
+    tool_setup: Human-directed AI proof-engineering workflow using Lean 4.36.0 and Mathlib v4.36.0.
+    cost:
+      wall_time: not tracked
+      spend_usd: subscription-based
+      hardware: cloud Linux VM
+    prompting_notes: Formalized analytic geodesic flows and analytic boundary normal coordinates, local boundary-rigidity germ conversion to a local isometry, global continuation of analytic isometries via exponential maps on simply connected simple domains, global boundary-fixing bijection on Q_bar_L, and a curved warped-metric + analytic cosine shear witness (gh != g).
+  spend_usd: subscription-based
+  notes: Directed and maintained by Skyler Niedzielski using AI coding agents.
+fidelity:
+  divergences: 'None between Palomar.Challenge and Palomar.Solution. Formulated on the 3D cube Q_L with real-analytic simple cube-convex metrics on simply connected neighborhoods U, Uh containing Q_bar_(L'') (L < L'') and strict boundary convexity at one bottom-face point y; global_analytic_boundary_rigidity_nontrivial_instance proves joint realizability for two genuinely distinct curved analytic metrics (gh != g).'
+review:
+  status: self-assessed
+  reviewers:
+  - Skyler Niedzielski
+  notes: Verified from scratch under Lean 4.36.0 / Mathlib v4.36.0 with zero sorry and strictly standard axioms.
+alignment:
+  namespace: GlobalAnalyticBoundaryRigidity3DChallenge
+  statements:
+  - source: Global boundary rigidity of real-analytic simple metrics on the 3D cube (LSU 2003)
+    lean: GlobalAnalyticBoundaryRigidity3DChallenge.global_analytic_boundary_rigidity_cube_3d
+    module: Palomar.Solution
+    status: proved
+    note: Delegates to BoundaryRigidityGlobal3D.exists_isometry_of_riemDist_eq.
+  - source: Non-trivial curved warped-metric and analytic shear instance (gh != g)
+    lean: GlobalAnalyticBoundaryRigidity3DChallenge.global_analytic_boundary_rigidity_nontrivial_instance
+    module: Palomar.Solution
+    status: proved
+    note: Delegates to BoundaryRigidityExample3D.exists_nontrivial_instance.
+acknowledgements: Built on Lean 4 (v4.36.0) and Mathlib (v4.36.0); includes upstream Apache-2.0 helper modules from facebookresearch/atlas-lean (see NOTICE and LICENSE.atlas).
+related_formalizations: []

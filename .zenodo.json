@@ -1,0 +1,18 @@
+{
+  "title": "Global Boundary Rigidity of Real-Analytic Simple Metrics on the 3D Cube in Lean 4",
+  "creators": [
+    {
+      "name": "Niedzielski, Skyler"
+    }
+  ],
+  "license": "Apache-2.0",
+  "upload_type": "software",
+  "keywords": [
+    "Lean 4",
+    "Mathlib",
+    "boundary rigidity",
+    "real-analytic metrics",
+    "inverse problems",
+    "Riemannian geometry"
+  ]
+}

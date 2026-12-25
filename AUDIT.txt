@@ -1,0 +1,2 @@
+#print axioms GlobalAnalyticBoundaryRigidity3DChallenge.global_analytic_boundary_rigidity_cube_3d
+#print axioms GlobalAnalyticBoundaryRigidity3DChallenge.global_analytic_boundary_rigidity_nontrivial_instance
